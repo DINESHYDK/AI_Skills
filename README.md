@@ -19,7 +19,7 @@ A personal collection of AI prompts and reusable skills I write, refine with AI,
 - [`prompts/webcoding.md`](prompts/webcoding.md) holds the web coding placeholder.
 - [`prompts/hackathon.md`](prompts/hackathon.md) holds the hackathon placeholder.
 - [`designs/design.md`](designs/design.md) lists design briefs and links to [`designs/design-1-cool-theme.md`](designs/design-1-cool-theme.md), the first example.
-- [`skills/`](skills/) holds reusable `SKILL.md` agent skills (`sem-*` drafts): [`sem-map`](skills/sem-map/SKILL.md), [`sem-tutor`](skills/sem-tutor/SKILL.md), [`sem-test`](skills/sem-test/SKILL.md), and [`sem-bank`](skills/sem-bank/SKILL.md).
+- [`skills/`](skills/) holds reusable `SKILL.md` agent skills (drafts): [`sem-map`](skills/sem-map/SKILL.md), [`sem-tutor`](skills/sem-tutor/SKILL.md), [`sem-test`](skills/sem-test/SKILL.md), [`sem-bank`](skills/sem-bank/SKILL.md), and [`word-document`](skills/word-document/SKILL.md).
 
 ## College Study Suite (`sem-*` — Drafts)
 
@@ -48,6 +48,19 @@ Each skill stays focused on **one mode** so rules don't clash (no teaching durin
 - **Reset chats freely:** Start a fresh chat per topic/lecture. Your sources stay in NotebookLM, so resetting gives day-1 instruction quality every time.
 - **Saving outputs you like:** In Gemini, click **Save to note** on any great `sem-bank` pack or grading review to keep it in your notebook (note: Gemini chat adds new notes rather than overwriting a running tracker in place).
 - **Status:** All four `sem-*` skills are **drafts** — test them on real lectures and PYQs, note what works or breaks, and refine them before marking ready.
+
+## Teaching & Document Skill (`word-document` — Draft)
+
+| Skill | When to use | What you feed it | What it gives you |
+| --- | --- | --- | --- |
+| [`word-document`](skills/word-document/SKILL.md) | Digitizing handwritten question sheets, PDFs, or English/Hindi/Telugu questions into print-ready Word papers. | Photos, handwritten pages, PDFs, or pasted text of questions (with or without answers marked). | Two downloadable `.docx` clones every time: **`<TOPIC_NAME>_TEACHER_COPY_<DD-MM-YYYY>.docx`** (answers right-aligned at the end of each question stem) and **`<TOPIC_NAME>_STUDENT_COPY_<DD-MM-YYYY>.docx`** (exact same paper with answers removed). |
+
+**Key rules baked into `word-document`:**
+- **Layout:** A4 portrait, thin black outer page border, 2 columns (no center divider line), repeating header (`TITLE` + `Dt: DD-MM-YYYY`), and `Page: N` footer.
+- **Typography & math:** `Noto Sans Telugu` at `11 pt` everywhere (never shrunk); native Word `Alt + =` style stacked fractions and mixed numbers (e.g., `1 1/2`) at `14 pt`; standalone powers (`x²`, `x³`) stay `11 pt`.
+- **Real Word auto-numbering:** Uses native Word numbering so cutting, moving, deleting, or inserting a question renumbers everything automatically (and keeps numbering continuous when pasting between Teacher and Student copies).
+- **Natural Telugu & zero clutter:** Rewrites Hindi/English into natural AP/TS competitive-exam Telugu while keeping essential English terms/symbols (`SI`, `CI`, `f`, `LCM`, `HCF`, `GST`, `A, B, C`). Zero AI citations or notes inside either `.docx` — any blurry digits or suspected typos go in a short chat check-list instead.
+- **MCQ options:** 1 row (short), 2×2 (medium), or 4 rows (long) without shrinking the `11 pt` font.
 
 ## How entries take shape
 
