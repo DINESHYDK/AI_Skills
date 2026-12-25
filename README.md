@@ -56,11 +56,11 @@ Each skill stays focused on **one mode** so rules don't clash (no teaching durin
 | [`word-document`](skills/word-document/SKILL.md) | Digitizing handwritten question sheets, PDFs, or English/Hindi/Telugu questions into print-ready Word papers. | Photos, handwritten pages, PDFs, or pasted text of questions (with or without answers marked). | Two downloadable `.docx` clones every time: **`<TOPIC_NAME>_TEACHER_COPY_<DD-MM-YYYY>.docx`** (answers right-aligned at the end of each question stem) and **`<TOPIC_NAME>_STUDENT_COPY_<DD-MM-YYYY>.docx`** (exact same paper with answers removed). |
 
 **Key rules baked into `word-document`:**
-- **Layout:** A4 portrait, thin black outer page border, 2 columns (no center divider line), repeating header (`TITLE` + `Dt: DD-MM-YYYY`), and `Page: N` footer.
+- **Layout:** A4 portrait, **double black outer page border**, 2 columns with a **vertical divider line in the middle**, repeating header (`TITLE` centered over column 1 + `Dt: DD-MM-YYYY` right-aligned), and `Page: N` footer.
 - **Typography & math:** `Noto Sans Telugu` at `11 pt` everywhere (never shrunk); native Word `Alt + =` style stacked fractions and mixed numbers (e.g., `1 1/2`) at `14 pt`; standalone powers (`x²`, `x³`) stay `11 pt`.
-- **Real Word auto-numbering:** Uses native Word numbering so cutting, moving, deleting, or inserting a question renumbers everything automatically (and keeps numbering continuous when pasting between Teacher and Student copies).
+- **Real Word auto-numbering:** Embeds exact Word numbering helpers so cutting, moving, deleting, or inserting a question renumbers everything automatically (and keeps numbering continuous when pasting between Teacher and Student copies).
 - **Natural Telugu & zero clutter:** Rewrites Hindi/English into natural AP/TS competitive-exam Telugu while keeping essential English terms/symbols (`SI`, `CI`, `f`, `LCM`, `HCF`, `GST`, `A, B, C`). Zero AI citations or notes inside either `.docx` — any blurry digits or suspected typos go in a short chat check-list instead.
-- **MCQ options:** 1 row (short), 2×2 (medium), or 4 rows (long) without shrinking the `11 pt` font.
+- **MCQ options:** Strictly 1 row (pure short numbers), 2×2 (medium), or 4 rows (long) — never `3 + 1` wrapping, and never shrinking the `11 pt` font.
 
 ## How entries take shape
 
