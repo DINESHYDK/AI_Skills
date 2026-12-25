@@ -15,9 +15,39 @@ A personal collection of AI prompts and reusable skills I write, refine with AI,
 
 ## Draft folder structure
 
+- [`guides/hackathon-ui-with-claude.md`](guides/hackathon-ui-with-claude.md) explains what to give Claude to get good hackathon UI, and is the source for future prompts and skills.
 - [`prompts/webcoding.md`](prompts/webcoding.md) holds the web coding placeholder.
 - [`prompts/hackathon.md`](prompts/hackathon.md) holds the hackathon placeholder.
 - [`designs/design.md`](designs/design.md) lists design briefs and links to [`designs/design-1-cool-theme.md`](designs/design-1-cool-theme.md), the first example.
+- [`skills/`](skills/) holds reusable `SKILL.md` agent skills (`sem-*` drafts): [`sem-map`](skills/sem-map/SKILL.md), [`sem-tutor`](skills/sem-tutor/SKILL.md), [`sem-test`](skills/sem-test/SKILL.md), and [`sem-bank`](skills/sem-bank/SKILL.md).
+
+## College Study Suite (`sem-*` — Drafts)
+
+A 4-skill modular suite built for **Gemini (with NotebookLM)** and **ChatGPT** browser chats. It fixes two common college-study problems: (1) learning a concept from external sources while still losing exam marks because you missed your professor's style/notation/rubric, and (2) long chats drifting away from your original instructions.
+
+Each skill stays focused on **one mode** so rules don't clash (no teaching during a mock test, no leaking answers while tutoring).
+
+| Skill | When to use | What you feed it | What it gives you |
+| --- | --- | --- | --- |
+| [`sem-map`](skills/sem-map/SKILL.md) | Start of the semester (or when new PYQs/syllabus arrive — supports **Update Mode**). | Syllabus, lecture plan, tentative exam dates, PYQs, sample slides/notes. | One reusable **`<Course>_Blueprint.md`** (600–1,500 words): tentative exam dates (flexible reference), mark-weight Table of Specifications, professor notation & scope contract, rubric keywords, **slide-vs-PYQ mismatch audit**, and recurring traps. |
+| [`sem-tutor`](skills/sem-tutor/SKILL.md) | Every time a new lecture slide deck drops or you're stuck on a specific concept. | New slide deck/topic (+ `<Course>_Blueprint.md` attached or in NotebookLM). | Chunked teaching (~100–200 words typical, ~250–300 max), dual-track scaffolding (`worked → faded → cold` for math/code; `anchor → apply → cold` for theory/systems), platform-safe visuals (Matplotlib curves/vectors, ASCII flows, Canvas sims only on request, rare analogies), 1 active check + 3-tier hints, and a 2-line anti-drift footer. Ends each topic asking: **Mini Test (`sem-test`) or Solved Question Bank (`sem-bank`)?** |
+| [`sem-test`](skills/sem-test/SKILL.md) | End of a topic, quiz prep, or blind self-check before an exam. | Target topic/slides (+ `<Course>_Blueprint.md`). | Zero-hint **interleaved** mini test (default: 5 Qs, topic labels hidden) with `1–5` confidence ratings, silent math/code verification (Python when available), and **Dual-Track grading**: professor rubric marks (`X/Y`) + calibration alerts highlighting high-confidence misses first. |
+| [`sem-bank`](skills/sem-bank/SKILL.md) | Revision sheets, PYQ-style worked practice, or building reference notes. | Target topic/slides (+ `<Course>_Blueprint.md`). | Default pack: **5 PYQ-style solved questions** (subgoal-labeled with partial-credit mark splits & bold rubric keywords), **2 MCQs with full distractor analysis**, **3 time-pressure examiner traps**, and **3 unsolved/faded practice twins** (answers withheld until you reply `show twin solutions`). |
+
+### How to use them together
+
+1. **Day 1:** Run `sem-map` with your syllabus, PYQs, and sample slides. Save the output as `<Course>_Blueprint.md` and put it in your subject's NotebookLM notebook.
+2. **Each new lecture:** Open a **fresh chat**, attach/link the subject's notebook (plus the new deck directly if it has heavy diagrams or handwritten math), and run `sem-tutor`.
+3. **After a topic:** Pick **`sem-test`** to test yourself blind under exam conditions, or **`sem-bank`** to get a PYQ-style solved reference pack with practice twins.
+4. **Mid-semester updates:** Re-run `sem-map` with your existing `<Course>_Blueprint.md` + new PYQs or updated exam dates to merge updates cleanly.
+
+### Setup tips (Gemini Pro + NotebookLM & ChatGPT)
+
+- **Install:** Upload each `skills/sem-*/SKILL.md` (or folder) via Gemini *Customize → Skills* (or ChatGPT Skills). Friends without Skills enabled can also upload or paste a single `SKILL.md` straight into any chat.
+- **Keep notebooks lean:** Use **1 notebook per subject** (`<Course>_Blueprint.md` + syllabus + PYQs + current unit slides) instead of dumping unrelated courses together — it keeps retrieval sharper and preserves your compute-based usage budget.
+- **Reset chats freely:** Start a fresh chat per topic/lecture. Your sources stay in NotebookLM, so resetting gives day-1 instruction quality every time.
+- **Saving outputs you like:** In Gemini, click **Save to note** on any great `sem-bank` pack or grading review to keep it in your notebook (note: Gemini chat adds new notes rather than overwriting a running tracker in place).
+- **Status:** All four `sem-*` skills are **drafts** — test them on real lectures and PYQs, note what works or breaks, and refine them before marking ready.
 
 ## How entries take shape
 
