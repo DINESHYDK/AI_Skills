@@ -74,7 +74,7 @@ def style_run(run, size_pt=11, bold=False, font=FONT):
 def setup_page_border_and_cols(section):
     section.page_width, section.page_height = Mm(210), Mm(297)
     section.left_margin = section.right_margin = Mm(13)   # 184 mm usable; 88 mm/col
-    section.top_margin, section.bottom_margin = Mm(23), Mm(18)
+    section.top_margin, section.bottom_margin = Mm(25), Mm(18)
     section.header_distance = section.footer_distance = Mm(11)
     sectPr = section._sectPr
     pgMar = sectPr.find(qn("w:pgMar"))
@@ -114,7 +114,7 @@ def setup_header_footer(section, title, date_str):
         f'<w:tblBorders {nsdecls("w")}>'
         '<w:top w:val="none"/><w:left w:val="none"/><w:right w:val="none"/>'
         '<w:insideH w:val="none"/><w:insideV w:val="none"/>'
-        '<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>'
+        '<w:bottom w:val="none"/>'
         '</w:tblBorders>'
     )
     tbl_look = tblPr.find(qn("w:tblLook"))
@@ -147,11 +147,11 @@ def setup_header_footer(section, title, date_str):
     p0 = c0.paragraphs[0]
     p0.alignment = WD_ALIGN_PARAGRAPH.CENTER   # centered over Col 1 (matches AGES PDF)
     p0.paragraph_format.space_before = p0.paragraph_format.space_after = Pt(0)
-    style_run(p0.add_run(title.upper()), size_pt=16, bold=True)
+    style_run(p0.add_run(title.upper()), size_pt=22, bold=True)
     p1 = c1.paragraphs[0]
     p1.alignment = WD_ALIGN_PARAGRAPH.RIGHT    # strictly right-aligned
     p1.paragraph_format.space_before = p1.paragraph_format.space_after = Pt(0)
-    style_run(p1.add_run(f"Dt: {date_str}"), size_pt=16, bold=True)
+    style_run(p1.add_run(f"Dt: {date_str}"), size_pt=22, bold=True)
     for sp in hdr.paragraphs:  # collapse spare empty header paragraph to 1 pt
         sp.paragraph_format.space_before = sp.paragraph_format.space_after = Pt(0)
         sp.paragraph_format.line_spacing_rule = WD_LINE_SPACING.EXACTLY
@@ -234,7 +234,7 @@ Additional mandatory formatting rules:
 - **Normal style default:** Also set `Noto Sans Telugu` `11 pt` (`w:sz`/`w:szCs="22"`) on `doc.styles["Normal"]` so paragraph marks and table defaults never fall back to `Calibri`.
 - **Single continuous `num_id`:** Reuse the ONE `num_id` returned by `setup_autonumbering()` across ALL question stems in the paper (never use `style='List Number'`, never type `"1."` or leading `\t` inside `<w:t>`, never attach `<w:numPr>` to MCQ option rows, subheadings, directions, or table cells).
 - **Do NOT override stem indent:** Never set `left_indent`, `first_line_indent`, or a left tab stop on question stems returned by `new_q_stem()`.
-- **Header length:** Keep title ≤ ~30 chars so it stays cleanly on 1 line centered over Column 1.
+- **Header length:** Keep title ≤ ~22 chars so it stays cleanly on 1 line centered over Column 1 at `22 pt`.
 - **Native Word Equations (OMML — `Alt + =` style, inline `<m:oMath>`, NEVER `<m:oMathPara>`):**
   - Use full namespace `M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"` (do NOT call `qn('m:...')` — `'m'` is unregistered and raises `KeyError`).
   - Inside `<m:r>`: strict child order is optional `<m:rPr>` → sibling `<w:rPr>` → `<m:t>` (NEVER put `w:sz` inside `<m:rPr>`).
