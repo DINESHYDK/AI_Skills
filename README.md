@@ -19,7 +19,7 @@ A personal collection of AI prompts and reusable skills I write, refine with AI,
 - [`prompts/webcoding.md`](prompts/webcoding.md) holds the web coding placeholder.
 - [`prompts/hackathon.md`](prompts/hackathon.md) holds the hackathon placeholder.
 - [`designs/design.md`](designs/design.md) lists design briefs and links to [`designs/design-1-cool-theme.md`](designs/design-1-cool-theme.md), the first example.
-- [`skills/`](skills/) holds reusable `SKILL.md` agent skills (drafts): [`sem-map`](skills/sem-map/SKILL.md), [`sem-tutor`](skills/sem-tutor/SKILL.md), [`sem-test`](skills/sem-test/SKILL.md), [`sem-bank`](skills/sem-bank/SKILL.md), and [`word-document`](skills/word-document/SKILL.md).
+- [`skills/`](skills/) holds reusable `SKILL.md` agent skills (drafts): [`sem-map`](skills/sem-map/SKILL.md), [`sem-tutor`](skills/sem-tutor/SKILL.md), [`sem-test`](skills/sem-test/SKILL.md), [`sem-bank`](skills/sem-bank/SKILL.md), [`word-document`](skills/word-document/SKILL.md), and [`no-slop-plan`](skills/no-slop-plan/SKILL.md).
 
 ## College Study Suite (`sem-*` — Drafts)
 
@@ -61,6 +61,12 @@ Each skill stays focused on **one mode** so rules don't clash (no teaching durin
 - **Real Word auto-numbering:** Embeds exact Word numbering helpers so cutting, moving, deleting, or inserting a question renumbers everything automatically (and keeps numbering continuous when pasting between Teacher and Student copies).
 - **Natural Telugu & zero clutter:** Rewrites Hindi/English into natural AP/TS competitive-exam Telugu while keeping essential English terms/symbols (`SI`, `CI`, `f`, `LCM`, `HCF`, `GST`, `A, B, C`). Zero AI citations or notes inside either `.docx` — any blurry digits or suspected typos go in a short chat check-list instead.
 - **MCQ options:** Strictly 1 row (pure short numbers), 2×2 (medium), or 4 rows (long) — never `3 + 1` wrapping, and never shrinking the `11 pt` font.
+
+## Web Project Planning Skill (`no-slop-plan` — Draft)
+
+| Skill | When to use | What you feed it | What it gives you |
+| --- | --- | --- | --- |
+| [`no-slop-plan`](skills/no-slop-plan/SKILL.md) | Starting any new website, web app, college project, or hackathon build inside an IDE coding agent (Antigravity, Claude Code, Codex) before writing code. | Who you are (beginner / 1st-year / experienced), deadline, and your rough idea or problem statement. | A guided **~70–90 min** co-planning flow (~20–30 min fast track for hackathons) with a hard **no-app-code** gate, optional **Google Stitch** prompt, an interactive **`.planning/ui-picker.html`** selector (3 live demo screens + clickable style/component cards + **Copy My Choices**), co-decided trade-offs, **`PLAN.md`**, **`DESIGN.md`**, a manual QA checklist, and a fresh-session **`M0` + `M1`** build prompt. |
 
 ## How entries take shape
 
